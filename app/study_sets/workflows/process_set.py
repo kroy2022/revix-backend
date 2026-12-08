@@ -187,3 +187,4 @@ def process_set_controller(set_id: UUID) :
     update_study_set_status(set_id, StudySetStatus.GENERATING_TOPICS.name)
 
     # 4. Perform topic generation
+    

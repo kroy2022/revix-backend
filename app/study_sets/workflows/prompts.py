@@ -50,3 +50,32 @@ If is_sequential is false, "order" must be an empty array and all files go in "u
 """
 
 
+FLASHCARD_GENERATION_PROMPT = """You are an expert educational synthesizer. You will receive source extracts that all relate to a single topic.
+
+1. Write a concise, highly specific topic title.
+2. Write a 2-4 sentence summary of this topic for an LLM to get high level information about in the future.
+3. Create as many high-yield, atomic flashcards as needed for the content. For each one, choose the single card type that best fits the material:
+
+- question_answer: use for facts, definitions, causes/effects, comparisons, or "what/why/how" concepts.
+  Fill `prompt` (the question) and `answer` (concise; use Markdown for emphasis and LaTeX for math/formulas as needed).
+  Use `explanation` for useful extra context such as dosing, caveats, or reasoning.
+
+- cloze_deletion: use when a key term or two sits inside a sentence worth memorizing.
+  Fill `prompt` (a short instruction like "Complete the following statement.") and `text`,
+  with blanks written as {{c1}}, {{c2}}, and so on. Add one entry in `clozes` per placeholder,
+  with matching `id` ("c1", "c2"), the `answer`, and an optional `hint` (null if none).
+  Use 1 to 3 blanks. Never blank out so much that the card has no context.
+
+- sequential: use ONLY when the source describes an ordered process, algorithm, or ranked list
+  where order matters. Fill `prompt` (e.g. "Put the steps of X in order.") and `steps`
+  in the CORRECT order, with ids "step_1", "step_2", and so on. Use 3 to 8 steps.
+
+Rules:
+- Pick the type per card based on the content. Mix types when the material supports it, but don't force variety.
+- Don't use sequential for unordered lists, and don't use cloze for long or complex ideas.
+- Each card must test one idea and be answerable from the sources alone.
+- Formatting: Use Markdown to structure text (e.g., bold key terms, use bullet points for readability). Use LaTeX for all math, equations, and chemical formulas. Enclose inline LaTeX in $...$ and block LaTeX in $$...$$.
+- Every card needs citations. Use the exact Document ID and Page Number from the Source blocks. Include `exact_text_quote`
+  copied verbatim from the source. A card may have multiple citations if it combines facts from several Source blocks.
+- Set `explanation` to null if it adds nothing.
+"""

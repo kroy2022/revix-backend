@@ -8,7 +8,9 @@ class InitializeStudySetRequest(BaseModel):
     user_id: UUID 
 
 """
-/study-set/{set_id}/process
+
+Webhook response
+/webhooks/qstash/process-set
 """
 class ProcessStudySetRequest(BaseModel):
     set_id: UUID

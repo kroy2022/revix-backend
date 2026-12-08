@@ -1,6 +1,10 @@
 from pydantic import BaseModel
 from uuid import UUID
 
+"""
+Helpers
+"""
+
 
 """
 /documents/presigned-urls
@@ -13,3 +17,5 @@ class DocumentUploadData(BaseModel):
 
 class GeneratePresignedUrlsResponse(BaseModel):
     documents: list[DocumentUploadData]
+
+

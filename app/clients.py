@@ -5,6 +5,10 @@ import boto3, os
 from dotenv import load_dotenv
 from supabase import create_client, Client
 from qstash import QStash
+from groq import Groq
+from reducto import Reducto
+from upstash_vector import Index, Vector
+from openai import OpenAI
 
 load_dotenv()
 
@@ -27,4 +31,25 @@ def get_qstash_client():
     return QStash(
         url=str(os.getenv("QSTASH_URL")),
         token=str(os.getenv("QSTASH_TOKEN")),
+    )
+
+def get_groq_client():
+    return Groq(
+        api_key=str(os.getenv("GROQ_API_KEY")),
+    )
+
+def get_reducto_client():
+    return Reducto(
+        api_key=str(os.getenv("REDUCTO_API_KEY")),
+    )
+
+def get_upstash_client():
+    return Index(
+        url=str(os.getenv("UPSTASH_VECTOR_REST_URL")), 
+        token=str(os.getenv("UPSTASH_VECTOR_REST_TOKEN"))
+    )
+
+def get_openai_client():
+    return OpenAI(
+        api_key=str(os.getenv("OPENAI_API_KEY")),
     )

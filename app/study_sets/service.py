@@ -6,6 +6,7 @@ from app.global_schemas.creation_states import StudySetStatus
 from app.study_sets.schemas.responses import InitializeStudySetResponse
 from app.study_sets.set_creation.create_set import create_set_controller
 from app.clients import get_supabase_client
+from app.study_sets.workflows.process_set import process_set_controller
 
 supabase = get_supabase_client()
 
@@ -29,4 +30,4 @@ def initialize_study_set(user_id: UUID) -> InitializeStudySetResponse:
 
 
 def process_study_set(set_id: UUID):
-    return create_set_controller(set_id)
+    return process_set_controller(set_id)
